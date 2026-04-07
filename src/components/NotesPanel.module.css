@@ -1,0 +1,222 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--gray-100);
+  background: var(--paper);
+  flex-shrink: 0;
+  animation: fadeIn 0.3s ease;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  font-family: 'DM Mono', monospace;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gray-400);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover:not(.disabledTab) { color: var(--accent); }
+
+.activeTab {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.disabledTab {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabContent {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 220px;
+}
+
+.noteArea {
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.noteLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  font-family: 'DM Mono', monospace;
+}
+
+.textarea {
+  width: 100%;
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gray-800);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(26,111,196,0.08);
+}
+
+.textarea::placeholder {
+  color: var(--gray-200);
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--red);
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  align-self: flex-end;
+}
+
+.clearBtn:hover { opacity: 1; }
+
+.rangeInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--accent-pale);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+
+.rangeLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  font-family: 'DM Mono', monospace;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.clearSelection {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.clearSelection:hover { color: var(--red); }
+
+.hint {
+  font-size: 10px;
+  color: var(--gray-400);
+  text-align: center;
+  font-style: italic;
+}
+
+.divider {
+  border: none;
+  border-top: 1px dashed var(--gray-100);
+  margin: 4px 0;
+}
+
+.emptyHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  color: var(--gray-400);
+}
+
+.emptyHint p {
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.entriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.entry {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--gray-50);
+  animation: fadeIn 0.2s ease;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+
+.entryDay {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+}
+
+.entryDelete {
+  color: var(--gray-400);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.entry:hover .entryDelete { opacity: 1; }
+.entryDelete:hover { color: var(--red); }
+
+.entryText {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--gray-600);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
